@@ -1,0 +1,42 @@
+<div id="PHOTOID" class="border-0 -mt-4 mr-15 mb-1 ml-15 flex flex-wrap">
+    @for(photo of photos(); track photo.id){
+    <div [id]="photo.id" class="{{theme.cardCss()}}">
+        <button class="cursor-pointer h-full w-full" (click)="loadPhoto(photo.id)">
+            <span class="ml-auto align-left justify-left flex">
+                <h5 class="mt-8 mr-1 text-xl font-medium {{theme.textColor()}}">{{photo.id}}.</h5>
+                <button class="z-5 cursor-pointer" (click)="showPhotoDetails(photo.id)">
+                    <img class="{{theme.imgCss()}}" [src]="photo.thumbnailUrl" [alt]="photo.title" />
+                </button>
+            </span>
+            <div class="p-1">
+                <p class="mb-4 text-base {{theme.textColor()}}">
+                    {{photo.title}}
+                </p>
+            </div>
+        </button>
+    </div>
+    }
+</div>
+<div class="{{theme.bgColor()}} {{visibility()}} fixed border-0 inset-0 z-15 mt-13 flex flex-col">
+    <div class="{{theme.bgColor()}}  sticky flex ml-auto pt-1 pr-3 z-20">
+        <button (click)="close()"
+            class="rounded-full size-9 flex items-center justify-center cursor-pointer bg-gray-300 hover:bg-cyan-100">
+            [ X ]
+        </button>
+    </div>
+    <span class="{{theme.bgColor()}} align-middle justify-center flex mt-1">
+        <button (click)="nextPhoto(-1)"
+            class="rounded-full mt-50 -mr-9 z-20 size-9 cursor-pointer bg-gray-300 hover:bg-cyan-100">
+            Prev
+        </button>
+        <img [src]="photoSvc.getPhoto(0)?.url" [alt]="photoSvc.getPhoto(0)?.title" />
+        <button (click)="nextPhoto(1)"
+            class="rounded-full mt-50 -ml-9 z-20 size-9 cursor-pointer bg-gray-300 hover:bg-cyan-100">
+            Next
+        </button>
+    </span>
+    <div class="{{theme.bgColor()}} align-middle justify-center flex">
+        <span class="{{theme.textColor()}} text-xl font-medium">{{photoSvc.getPhoto(0)?.id}}. </span>
+        <span class="{{theme.textColor()}} w-100">{{photoSvc.getPhoto(0)?.title}}</span>
+    </div>
+</div>

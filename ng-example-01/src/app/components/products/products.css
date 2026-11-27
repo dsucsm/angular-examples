@@ -1,0 +1,15 @@
+.card-container {
+  display: flex;          /* Aligns child cards horizontally in a row */
+  flex-wrap: wrap;        /* Wraps cards to the next line if screen is too narrow */
+  gap: 16px;              /* Adds clean spacing between cards */
+}
+
+.card {
+  box-sizing: border-box;
+  width: 250px;           /* Fixed width (or use flex: 1; for equal stretching) */
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,46 @@
+<div class="m-15">
+  <!-- using signal -->
+  <span class="flex-auto">
+    <span class="align-top">Choose a color:</span>
+    <input type="color" class="cursor-pointer" [value]="color()" (input)="onColorChange($event.target.value)" />
+  </span>
+  <br/>
+  <div class="p-20 rounded-md outline-dotted place-items-center" [style.background-color]="color()"> 
+        <div class="text-5xl font-bold text-white">{{ title() }}</div>
+  </div>
+  <br/>
+  <span  class="align-middle group relative">
+    Hex code is : {{ color() }} 
+    <button class="align-middle cursor-pointer" alt="copy" (click)="copyToClipboard()" > 
+      <img src="icon-copy.png" alt="Button description"/>
+    </button>
+      <!-- Overlay text -->
+      <span class="absolute inset-0 mt-8 ml-9 w-44 pl-1 flex bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <p class="text-white">Copy color to clipboard</p>
+      </span>
+      <div class="cursor-text">&nbsp;</div>
+  </span>
+
+  <!-- using property binding /  ngModel two-way binding-->
+   <!-- 
+  <span class="m-2 flex-auto">
+    <span class="align-top">Choose a color:</span>
+    <input type="color" [(ngModel)]="color" (ngModelChange)="onColorChange($event.target.value)" />
+  </span>
+  <br/>
+  <div class="p-20 rounded-md outline-dotted place-items-center" [style.background-color]="color">
+    <div class="text-5xl font-bold text-white">{{ title() }}</div>
+  </div>
+    <br/>
+  <span  class="align-middle group relative">
+    Hex code is : {{ color}} 
+    <button class="align-middle cursor-pointer" alt="copy" (click)="copyToClipboard()" > 
+      <img src="icon-copy.png" alt="Button description"/>
+    </button>
+      <span class="absolute inset-0 mt-8 ml-9 w-44 pl-1 flex bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <p class="text-white">Copy color to clipboard</p>
+      </span>
+      <div class="cursor-text">&nbsp;</div>
+  </span>
+  -->
+</div>

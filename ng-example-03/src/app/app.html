@@ -1,0 +1,21 @@
+<div class="{{theme.bgColor()}} sticky top-0 bottom-0 z-20 w-full shadow flex items-center  w-full pt-2 pb-1 md-0">
+    <span class="ml-auto align-middle justify-center flex mt-1">
+        <img src="logo-dsucs-big.png" alt="Record" class="hover:animate-[spin_4s_linear_infinite]  w-8 h-8" />
+        <div class="italic underline text-2xl text-pink-600 font-mono">Sucs</div>
+    </span>
+    <span class="ml-auto font-semibold text-blue-600 pr-3">
+        @if(theme.isLightMode())
+        {
+        <button
+            class="p-1 rounded-full bg-black text-white cursor-pointer size-10 rounded-full flex items-center justify-center hover:bg-neutral-400 transition-colors"
+            (click)="theme.toggle()">Dark</button>
+        }@else{
+        <button
+            class="p-1 rounded-full bg-gray-300 text-black cursor-pointer size-10 rounded-full flex items-center justify-center hover:bg-neutral-400 transition-colors"
+            (click)="theme.toggle()">Light</button>
+        }
+    </span>
+</div>
+<div class="{{theme.bgColor()}} gap-0">
+    &nbsp;<router-outlet></router-outlet>&nbsp;
+</div>

@@ -1,0 +1,23 @@
+<div class="{{theme.bgColor()}} fixed border-0 inset-0 z-15 mt-13 flex flex-col">
+    <div class="sticky flex ml-auto pt-1 pr-3">
+        <button (click)="gotoPhotos()"
+            class="rounded-full bg-black size-9 flex items-center justify-center cursor-pointer bg-gray-300 hover:bg-cyan-100">
+            [ X ]
+        </button>
+    </div>
+    <span class="align-middle justify-center flex mt-1">
+        <button (click)="nextPhoto(-1)"
+            class="rounded-full bg-black mt-50 -mr-9 z-10 size-9 cursor-pointer bg-gray-300 hover:bg-cyan-100">
+            Prev
+        </button>
+        <img [src]="photoSvc.getPhoto(0)?.url" [alt]="photoSvc.getPhoto(0)?.title" />
+        <button (click)="nextPhoto(1)"
+            class="rounded-full bg-black mt-50 -ml-9 z-10 size-9 cursor-pointer bg-gray-300 hover:bg-cyan-100">
+            Next
+        </button>
+    </span>
+    <div class="{{theme.textColor()}} align-middle justify-center flex">
+        <span class="text-xl font-medium">{{photoSvc.getPhoto(0)?.id}}. </span>
+        <span class="w-100" >{{photoSvc.getPhoto(0)?.title}}</span>
+    </div>
+</div>

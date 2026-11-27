@@ -1,0 +1,34 @@
+<p>Register</p>
+<hr/>
+<table>
+    <tr>
+        <td><label for="username">Username:</label></td>
+        <td><input type="text" id="username" name="username" [(ngModel)]="username"></td>
+    </tr>
+    <tr>
+        <td><label for="email">Email:</label></td>
+        <td><input type="text" id="email" name="email" [(ngModel)]="email"></td>
+    </tr>
+    <tr>
+        <td><label for="profession">Profession:</label></td>
+        <td><input type="text" id="profession" name="profession" [(ngModel)]="profession"></td>
+    </tr>
+    <tr>
+        <td><label for="location">Location:</label></td>
+        <td><input type="text" id="location" name="location" [(ngModel)]="location"></td>
+    </tr>
+    <tr>
+        <td><label for="password">Password:</label></td>
+        <td><input type="password" id="password" name="password" [(ngModel)]="password"></td>
+    </tr>
+    <tr>
+        <td><label for="repeatPassword">Reenter Password:</label></td>
+        <td><input type="password" id="repeatPassword" name="repeatPassword" [(ngModel)]="repeatPassword"></td>
+    </tr>
+</table>
+<hr/>
+<span>
+    <button (click)="onRegister()">Register</button>
+    &nbsp;&nbsp;
+    <button (click)="onCancel()">Cancel</button>
+</span>

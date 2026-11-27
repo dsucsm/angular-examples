@@ -1,0 +1,10 @@
+<app-navmain></app-navmain>
+<p>Please enter your name in any of the below input boxes: </p>
+<div>
+    (One way binding): <input type="text" [value]="username" (input)="onUsernameChange($any($event.target).value)" />
+</div>
+<div>
+    (Two way binding): <input type="text" [(ngModel)]="username" (ngModelChange)="onUsernameChange($event)" />
+</div>
+<p>Welcome, {{ username }}!</p>
+<div [innerHTML]="message"></div>

@@ -1,0 +1,15 @@
+<p>Login</p>
+<hr/>
+<div>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" [(ngModel)]="username">
+</div>
+<div>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" [(ngModel)]="password">
+</div>
+<hr/>
+<div>
+    <button (click)="onLogin()">Login</button>
+</div>
+<p>New to this website? please <a routerLink="/register">register</a> here first.</p>
